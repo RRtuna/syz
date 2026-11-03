@@ -1,0 +1,13 @@
+{
+  "id": "tunaispir/msr-png-egitim2",
+  "title": "msr-png-egitim2",
+  "code_file": "msr_png.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

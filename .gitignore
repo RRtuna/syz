@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.pt
+*.onnx
+.omc/
+*.zip

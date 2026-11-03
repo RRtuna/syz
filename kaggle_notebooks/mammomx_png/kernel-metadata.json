@@ -1,0 +1,13 @@
+{
+  "id": "tunaispir/mammomx-png",
+  "title": "mammomx-png",
+  "code_file": "mammomx_png.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

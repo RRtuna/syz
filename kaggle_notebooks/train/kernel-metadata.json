@@ -1,0 +1,13 @@
+{
+  "id": "tunaispir/birads-train",
+  "title": "birads-train",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": ["cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma"],
+  "kernel_sources": ["tunaispir/msr-png-egitim1"]
+}
