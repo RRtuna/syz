@@ -37,6 +37,9 @@ Gönderim başlığı `sample_id,birads`.
 | LUMINA, INbreast | Kaggle dataset olarak doğrudan eklenir | `phy710/lumina-mammography-dataset`, `orvile/inbreast-dataset-bi-rads-classification` |
 | VinDr-Mammo | ⛔ **ATLANDI** (3 Kasım 2026 kararı): yalnız ~494 meme 4/5, MSR yeterli; PhysioNet zahmetine değmez | — |
 
+**Meme düzeyinde (yarışma birimi) MSR:** BI-RADS 1 ~3350, 2 ~5500, 4 ~1930, 5 ~2260 meme (~13 bin); diğer
+kaynaklarla ~16 bin. 4/5 olgularda bulgusuz karşı meme etiketsiz sayılır, kullanılmaz.
+
 MammosighTR etiketi olgu (hasta) düzeyinde; 4/5'te bulgunun hangi memede olduğu `quad_R`/`quad_L` sütunlarından
 çıkarılır. Meta: `meta_msr_egitim_{1,2}.csv` (case, view_code, laterality, view, birads, density, path...).
 
