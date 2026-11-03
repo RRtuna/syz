@@ -20,8 +20,8 @@ Kaggle yarışması: `cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma`. **T
    MammosighTR arşivinden (aynı 2964×2364 boyut) → harici veride örtüşen görüntüler eğitimden **çıkarılır**
    (`baslangic.md` §5 leak_check).
 2. Yalnızca resmi kaynaklar; lisansı şüpheli kopyalar (ör. VinDr'nin Kaggle PNG kopyaları) kullanılmaz.
-2. Aynı hastanın tüm görüntüleri aynı fold'da (GroupKFold).
-3. 28 Ekim 2026'dan beri Sağlık Bakanlığı / MammosighTR verisi **serbest** (resmi kaynak acikveri.saglik.gov.tr).
+3. Aynı hastanın tüm görüntüleri aynı fold'da (GroupKFold).
+4. 28 Ekim 2026'dan beri Sağlık Bakanlığı / MammosighTR verisi **serbest** (resmi kaynak acikveri.saglik.gov.tr).
 
 ## Veri durumu
 
