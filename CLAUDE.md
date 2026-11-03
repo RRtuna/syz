@@ -20,8 +20,8 @@ Kaggle yarışması: `cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma`. **T
    MammosighTR arşivinden (aynı 2964×2364 boyut) → harici veride örtüşen görüntüler eğitimden **çıkarılır**
    (`baslangic.md` §5 leak_check).
 2. Yalnızca resmi kaynaklar; lisansı şüpheli kopyalar (ör. VinDr'nin Kaggle PNG kopyaları) kullanılmaz.
-3. Aynı hastanın tüm görüntüleri aynı fold'da (GroupKFold).
-4. 28 Ekim 2026'dan beri Sağlık Bakanlığı / MammosighTR verisi **serbest** (resmi kaynak acikveri.saglik.gov.tr).
+2. Aynı hastanın tüm görüntüleri aynı fold'da (GroupKFold).
+3. 28 Ekim 2026'dan beri Sağlık Bakanlığı / MammosighTR verisi **serbest** (resmi kaynak acikveri.saglik.gov.tr).
 
 ## Veri durumu
 
@@ -35,14 +35,12 @@ Gönderim başlığı `sample_id,birads`.
 | MammosighTR Eğitim 2 | ✅ tamam, 5312 olgu / 21248 PNG | kernel çıktısı `tunaispir/msr-png-egitim2` |
 | Mammo-MX (B1, B4, B5, B2 parça VII) | kernel COMPLETE; meta sayıları henüz doğrulanmadı | `tunaispir/mammomx-png` |
 | LUMINA, INbreast | Kaggle dataset olarak doğrudan eklenir | `phy710/lumina-mammography-dataset`, `orvile/inbreast-dataset-bi-rads-classification` |
-| VinDr-Mammo | ❌ başlanmadı — PhysioNet hesabı + DUA imzası bekleniyor | physionet.org/content/vindr-mammo/1.0.0 |
+| VinDr-Mammo | ⛔ **ATLANDI** (3 Kasım 2026 kararı): yalnız ~494 meme 4/5, MSR yeterli; PhysioNet zahmetine değmez | — |
 
 MammosighTR etiketi olgu (hasta) düzeyinde; 4/5'te bulgunun hangi memede olduğu `quad_R`/`quad_L` sütunlarından
 çıkarılır. Meta: `meta_msr_egitim_{1,2}.csv` (case, view_code, laterality, view, birads, density, path...).
 
-**VinDr planı** (§4): 338 GB'ın tamamını indirme; tüm BI-RADS 4/5 memeleri + 1/2'den dengeli alt örnek. Kaggle
-kernel'inde PhysioNet kullanıcı/şifresi **Kaggle Secrets** ile verilir, `wget --user` ile parça parça indirilir,
-~1536 px PNG'ye çevrilip DICOM silinir. Dönüşüm `mammomx_png.py` ile aynı olmalı.
+Kaggle'daki VinDr PNG kopyaları lisans nedeniyle yasak (kural 2); VinDr kullanılmıyor.
 
 ## Kod
 
@@ -58,7 +56,6 @@ kernel'inde PhysioNet kullanıcı/şifresi **Kaggle Secrets** ile verilir, `wget
 ## Açık işler
 
 1. Mammo-MX çıktısının sayılarını doğrula (`kaggle kernels output tunaispir/mammomx-png --file-pattern '.*\.csv$'`).
-2. VinDr dönüştürme kernel'ini yaz ve koştur (kullanıcı PhysioNet DUA'yı imzaladıktan sonra).
-3. Tüm harici setlerle sızıntı kontrolü → `meta_all.csv` (`exclude=1`).
-4. `birads-train-v3` sonuçlarını incele (`kaggle kernels output tunaispir/birads-train-v3`), sonraki eğitim sürümü.
-5. Yarışma takvimi: Kaggle son gönderim 30 Ekim 2026 idi; geç gönderim/yeni bölüm durumunu kullanıcıya sor.
+2. Tüm harici setlerle sızıntı kontrolü → `meta_all.csv` (`exclude=1`).
+3. `birads-train-v3` sonuçlarını incele (`kaggle kernels output tunaispir/birads-train-v3`), sonraki eğitim sürümü.
+4. Yarışma takvimi: Kaggle son gönderim 30 Ekim 2026 idi; geç gönderim/yeni bölüm durumunu kullanıcıya sor.
