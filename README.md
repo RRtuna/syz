@@ -1,6 +1,8 @@
 <div align="center">
 
-# SYZ · Two-View Mammography BI-RADS Classifier
+# two-view-birads
+
+### Two-view mammography BI-RADS classifier
 
 **Takes the CC and MLO mammograms of one breast and predicts its BI-RADS category (1 / 2 / 4 / 5).**
 **Trained on free Kaggle GPUs. Runs offline on a laptop CPU.**

@@ -9,7 +9,8 @@ Kaggle yarışması: `cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma`. **T
 Yarışma bitti: final gönderim `submissions/final_v21_sinkhorn.csv`, private LB **0,7225** (public 0,7199). Repo açık
 kaynak başvurusu için düzenlendi: İngilizce `README.md`, MIT `LICENSE`, tüm Kaggle kernel kodları `kaggle_notebooks/`,
 koşu sonuçları `runs/` (eski `results/` buraya taşındı), final paket kodu kökte (`infer.py`, `models/v17|v18|v22/config.json`).
-`citlembikler/` silindi (başka takımın notebook'u). Commit'ler RRtuna adına; kullanıcı commit'lerde Claude
+`citlembikler/` silindi (başka takımın notebook'u). Repo adı 13 Aralık'ta `syz` → `two-view-birads` oldu
+(GitHub: `RRtuna/two-view-birads`; eski adres yönleniyor). Commit'ler RRtuna adına; kullanıcı commit'lerde Claude
 yazar/ortak yazar satırı istemiyor. Aşağıdaki notlar yarışma dönemine aittir.
 
 ## Çalışma şekli
