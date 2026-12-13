@@ -9,6 +9,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-timm-EE4C2C?logo=pytorch&logoColor=white)
 ![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-CPU-005CED?logo=onnx&logoColor=white)
 ![Kaggle](https://img.shields.io/badge/trained%20on-Kaggle-20BEFF?logo=kaggle&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-research-orange)
 
 </div>
@@ -318,6 +319,11 @@ SMOKE=1 K_INPUT=./data K_CACHE=./cache K_OUT=./out python kaggle_notebooks/train
 - The authors of Mammo-CLIP, for releasing pretrained mammography encoders.
 - Çiçekli AI, for organising TeknoLig 2026.
 - The team behind the CitlembiklerOSS starter notebook, kept in `citlembikler/` as a reference.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The datasets and the Mammo-CLIP
+weights it uses keep their own licences (see [Data](#data)); some of them are non-commercial.
 
 ## Disclaimer
 
