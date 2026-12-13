@@ -1,0 +1,23 @@
+{
+  "id": "tunaispir/birads-train-v7",
+  "title": "birads-train-v7",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "orvile/inbreast-dataset-bi-rads-classification",
+    "phy710/lumina-mammography-dataset"
+  ],
+  "competition_sources": [
+    "cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma"
+  ],
+  "kernel_sources": [
+    "tunaispir/mammomx-png",
+    "tunaispir/msr-png-egitim1",
+    "tunaispir/msr-png-egitim2",
+    "tunaispir/birads-cache-v5"
+  ]
+}

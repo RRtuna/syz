@@ -35,7 +35,7 @@ Gönderim başlığı `sample_id,birads`.
 | MammosighTR Eğitim 2 | ✅ tamam, 5312 olgu / 21248 PNG | kernel çıktısı `tunaispir/msr-png-egitim2` |
 | Mammo-MX (B1, B4, B5, B2 parça VII) | kernel COMPLETE; meta sayıları henüz doğrulanmadı | `tunaispir/mammomx-png` |
 | LUMINA, INbreast | Kaggle dataset olarak doğrudan eklenir | `phy710/lumina-mammography-dataset`, `orvile/inbreast-dataset-bi-rads-classification` |
-| VinDr-Mammo | ⛔ **ATLANDI** (3 Kasım 2026 kararı): yalnız ~494 meme 4/5, MSR yeterli; PhysioNet zahmetine değmez | — |
+| VinDr-Mammo | ✅ resmi PhysioNet DICOM'larından çevrildi (7 Kasım, `vindr_png*` kernel'leri), DUA gereği çıktı private; v21+ eğitimde | dataset `tunaispir/vindr-mammo-png` |
 
 **Meme düzeyinde (yarışma birimi) MSR:** BI-RADS 1 ~3350, 2 ~5500, 4 ~1930, 5 ~2260 meme (~13 bin); diğer
 kaynaklarla ~16 bin. 4/5 olgularda bulgusuz karşı meme etiketsiz sayılır, kullanılmaz.
@@ -43,15 +43,17 @@ kaynaklarla ~16 bin. 4/5 olgularda bulgusuz karşı meme etiketsiz sayılır, ku
 MammosighTR etiketi olgu (hasta) düzeyinde; 4/5'te bulgunun hangi memede olduğu `quad_R`/`quad_L` sütunlarından
 çıkarılır. Meta: `meta_msr_egitim_{1,2}.csv` (case, view_code, laterality, view, birads, density, path...).
 
-Kaggle'daki VinDr PNG kopyaları lisans nedeniyle yasak (kural 2); VinDr kullanılmıyor.
+Kaggle'daki başkalarına ait VinDr PNG kopyaları lisans nedeniyle yasak (kural 2); yalnız kendi PhysioNet çevirimiz kullanılır.
+`alphanzcan/teknolig-birads` setinin `sample_submission.csv`'si yer tutucu (tüm etiketler 1): v23 ve `eval_teknolig` bu yüzden geçersiz.
 
 ## Kod
 
 - `src/preprocess.py` — eğitim, Kaggle inference ve final CPU inference için **ortak** ön işleme (ters görüntü
   düzeltme, meme maskesi, kırpma, göğüs duvarı solda). Eğitimdekiyle birebir aynı kalmalı.
-- `src/export_onnx.py` — ONNX + INT8 dinamik quantization.
-- `infer.py` — offline CPU tahmini: `python infer.py --images <klasor> --out submission.csv`.
-- `kaggle_notebooks/train_v3` — son eğitim kernel'i (`tunaispir/birads-train-v3`, GPU); girdi: MSR + Mammo-MX
+- `src/export_onnx.py` — ONNX (opset 17), `gap` ve `gap+attnmil` başlıkları; INT8 isteğe bağlı (`--int8`), final pakette kullanılmıyor.
+- `infer.py` — offline CPU tahmini (models/*/model.onnx ensemble + TTA + Sinkhorn): `python infer.py --images <klasor> --out submission.csv`.
+- `kaggle_notebooks/train_v*` — Kaggle'dan çekilen tüm eğitim kernel'leri; final gönderim v21 + Sinkhorn (private LB 0,7225),
+  sonuçlar `results/`. Eski not: `kaggle_notebooks/train_v3` (`tunaispir/birads-train-v3`, GPU); girdi: MSR + Mammo-MX
   kernel çıktıları, LUMINA, INbreast, yarışma verisi.
 - `citlembikler/` — başka bir takımın paylaştığı başlangıç notebook'u (ResNet-18 iki görünüm; sınıflandırma
   başlığı eğitilmeden tahmin yapıyor, yalnızca referans).

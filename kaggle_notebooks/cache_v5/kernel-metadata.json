@@ -1,0 +1,22 @@
+{
+  "id": "tunaispir/birads-cache-v5",
+  "title": "birads-cache-v5",
+  "code_file": "cache_v5.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "orvile/inbreast-dataset-bi-rads-classification",
+    "phy710/lumina-mammography-dataset"
+  ],
+  "competition_sources": [
+    "cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma"
+  ],
+  "kernel_sources": [
+    "tunaispir/mammomx-png",
+    "tunaispir/msr-png-egitim1",
+    "tunaispir/msr-png-egitim2"
+  ]
+}

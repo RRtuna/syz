@@ -151,97 +151,11 @@ have = set(img["case"] + "_" + img["view_code"])
 br = br[br.apply(lambda r: f"{r.case}_{r.lat}CC" in have and f"{r.case}_{r.lat}MLO" in have, axis=1)]
 br["cc"] = br["case"] + "_" + br["lat"] + "CC"
 br["mlo"] = br["case"] + "_" + br["lat"] + "MLO"
-br["src"] = "msr"
-log("MSR meme sayisi:", len(br), br["birads"].value_counts().to_dict())
+log("meme sayisi:", len(br), br["birads"].value_counts().to_dict())
 
 comp = pd.read_csv(sub_path)
 comp_imgs = {f"comp_{s}_{v}": f"{COMP}/test/{s}/{v}.png" for s in comp["sample_id"] for v in ("CC", "MLO")}
 src = dict(zip(img["case"] + "_" + img["view_code"], img["src_path"]))
-key2case = {k: k.split("_")[0] for k in src}
-
-
-# ---- ek kaynaklar (yalniz egitimde; holdout MSR'den) ----
-def norm_birads(v):
-    s = str(v).strip().upper()
-    return int(s[0]) if s[:1] in "1245" and s not in ("-",) else None
-
-
-def add_lumina():
-    xl = find("Benign_Cases.xlsx")
-    if not xl:
-        return []
-    root, rows = os.path.dirname(xl[0]), []
-    for kind in ("Benign", "Malign"):
-        d = pd.read_excel(f"{root}/{kind}_Cases.xlsx")
-        d["ID"] = d["ID"].ffill().astype(int)
-        d["lat"] = d["RIGHT_OR_LEFT"].str.strip().str.upper().str[0]
-        d["b"] = d["BIRADS"].map(norm_birads)
-        for (i, lat), g in d.groupby(["ID", "lat"]):
-            if g["b"].isna().any():  # 0/3/6/'-' iceren meme alinmaz
-                continue
-            cc, mlo = f"{root}/LUMINA_PNG/{kind}/{i}{lat}_CC.png", f"{root}/LUMINA_PNG/{kind}/{i}{lat}_MLO.png"
-            if not (os.path.exists(cc) and os.path.exists(mlo)):
-                continue
-            case = f"lum{kind[0]}{i}"
-            rows.append(dict(case=case, lat=lat, birads=int(g["b"].max()), w=1.0, cc=f"{case}_{lat}CC",
-                             mlo=f"{case}_{lat}MLO", src="lumina", p_cc=cc, p_mlo=mlo))
-    return rows
-
-
-def add_mammomx():
-    mm = find("meta_mammomx.csv")
-    if not mm:
-        return []
-    root = os.path.dirname(mm[0])
-    d = pd.read_csv(mm[0], dtype={"ImageID": str}).rename(columns={"Breast Density": "dens", "Patient Age": "age"})
-    d["b"] = d["BIRADS"].str[1].astype(int)
-    d = d[d["b"].isin([1, 2, 4, 5])].copy()
-    d["num"] = d["ImageID"].str[:6].astype(int)
-    d = d.sort_values("num")
-    rows, used = [], set()
-    # ayni hasta ardisik numarali: MLO icin +-3 icinde ayni taraf/BI-RADS/yogunluk/yas'li CC ara
-    cc_pool = d[d["View"] == "CC"]
-    for r in d[d["View"] == "MLO"].itertuples():
-        cand = cc_pool[(abs(cc_pool["num"] - r.num) <= 3) & (cc_pool["Laterality"] == r.Laterality)
-                       & (cc_pool["b"] == r.b) & (cc_pool["dens"] == r.dens)
-                       & (cc_pool["age"] == r.age) & (~cc_pool["ImageID"].isin(used))]
-        case = f"mmx{r.num}"
-        if len(cand):
-            c = cand.iloc[0]
-            used.add(c["ImageID"])
-            p_cc = f"{root}/{c['path']}"
-        else:
-            p_cc = f"{root}/{r.path}"  # tek gorunum: ayni goruntu iki kola
-        used.add(r.ImageID)
-        rows.append(dict(case=case, lat=r.Laterality, birads=r.b, w=1.0, cc=f"{case}_{r.Laterality}CC",
-                         mlo=f"{case}_{r.Laterality}MLO", src="mammomx", p_cc=p_cc, p_mlo=f"{root}/{r.path}"))
-    for r in d[(d["View"] == "CC") & (~d["ImageID"].isin(used))].itertuples():
-        case = f"mmx{r.num}"
-        rows.append(dict(case=case, lat=r.Laterality, birads=r.b, w=1.0, cc=f"{case}_{r.Laterality}CC",
-                         mlo=f"{case}_{r.Laterality}MLO", src="mammomx", p_cc=f"{root}/{r.path}",
-                         p_mlo=f"{root}/{r.path}"))
-    return rows
-
-
-def add_inbreast():
-    rows = []
-    for p in find("birads[1245]/*.png"):
-        if "nbreast" not in p:
-            continue
-        b, stem = int(os.path.basename(os.path.dirname(p))[-1]), os.path.splitext(os.path.basename(p))[0]
-        case = f"inb{stem}"
-        rows.append(dict(case=case, lat="X", birads=b, w=1.0, cc=f"{case}_XCC", mlo=f"{case}_XMLO",
-                         src="inbreast", p_cc=p, p_mlo=p))
-    return rows
-
-
-extra = pd.DataFrame(add_lumina() + add_mammomx() + add_inbreast())
-if len(extra):
-    log("ek kaynaklar:", extra.groupby(["src", "birads"]).size().unstack(fill_value=0).to_dict("index"))
-    for r in extra.itertuples():
-        src[r.cc], src[r.mlo] = r.p_cc, r.p_mlo
-        key2case[r.cc] = key2case[r.mlo] = r.case
-    br = pd.concat([br, extra.drop(columns=["p_cc", "p_mlo"])], ignore_index=True)
 src.update(comp_imgs)
 
 
@@ -278,10 +192,8 @@ for i in range(0, len(E), 8192):
 best_s = torch.cat(best_s).numpy(); best_j = torch.cat(best_j).numpy()
 leak = pd.DataFrame(dict(ext=ek, comp=[ck[j] for j in best_j], cos=best_s)).sort_values("cos", ascending=False)
 leak.to_csv(f"{OUT}/leak_report.csv", index=False)
-leak_cases = set(leak.loc[leak["cos"] >= CFG["leak_cos"], "ext"].map(key2case))
-leak["case"] = leak["ext"].map(key2case)
-log("sizinti kaynak bazinda:", br[br["case"].isin(leak_cases)].groupby("src").size().to_dict())
-log("sizinti: cos>=%.2f olan harici goruntu:" % CFG["leak_cos"], int((leak["cos"] >= CFG["leak_cos"]).sum()),
+leak_cases = set(leak.loc[leak["cos"] >= CFG["leak_cos"], "ext"].str.split("_").str[0])
+log("sizinti: cos>=%.2f olan MSR goruntu:" % CFG["leak_cos"], int((leak["cos"] >= CFG["leak_cos"]).sum()),
     "olgu:", len(leak_cases), "| cos dagilimi p50/p99/max:",
     np.percentile(best_s, [50, 99]).round(3), best_s.max().round(3))
 for t in (0.90, 0.95, 0.97, 0.99, 0.995):
@@ -291,7 +203,7 @@ br = br[~br["cc"].isin(bad) & ~br["mlo"].isin(bad)]
 log("sizinti sonrasi meme:", len(br), br["birads"].value_counts().to_dict())
 
 # ---------- 4) holdout (olgu bazli) ----------
-ucases = np.array(sorted(br.loc[br["src"] == "msr", "case"].unique()))  # holdout yalniz MSR (yarismaya en yakin)
+ucases = np.array(sorted(br["case"].unique()))
 rng = np.random.default_rng(CFG["seed"])
 ho = set(rng.choice(ucases, int(len(ucases) * CFG["holdout"]), replace=False))
 tr, va = br[~br["case"].isin(ho)].reset_index(drop=True), br[br["case"].isin(ho)].reset_index(drop=True)

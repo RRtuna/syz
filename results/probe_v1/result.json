@@ -1,0 +1,114 @@
+{
+ "cfg": {
+  "models": [
+   "imagenet_b2",
+   "mammoclip_b2",
+   "mammoclip_b5"
+  ],
+  "n_per_class": 1500,
+  "bs": 16,
+  "workers": 4,
+  "seed": 0,
+  "Cs": [
+   0.0003,
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1
+  ],
+  "reps": 200
+ },
+ "results": [
+  {
+   "feat": "imagenet_b2:avg",
+   "dim": 2816,
+   "C": 0.001,
+   "cv_f1": 0.5155,
+   "holdout_f1": 0.5114,
+   "bal_argmax": 0.5359,
+   "bal_sinkhorn": 0.5372,
+   "per_class": [
+    0.515,
+    0.503,
+    0.385,
+    0.643
+   ]
+  },
+  {
+   "feat": "imagenet_b2:avg+max",
+   "dim": 5632,
+   "C": 0.001,
+   "cv_f1": 0.507,
+   "holdout_f1": 0.4892,
+   "bal_argmax": 0.5082,
+   "bal_sinkhorn": 0.5062,
+   "per_class": [
+    0.478,
+    0.512,
+    0.347,
+    0.62
+   ]
+  },
+  {
+   "feat": "mammoclip_b2:avg",
+   "dim": 2816,
+   "C": 0.001,
+   "cv_f1": 0.5231,
+   "holdout_f1": 0.5147,
+   "bal_argmax": 0.5351,
+   "bal_sinkhorn": 0.5356,
+   "per_class": [
+    0.533,
+    0.533,
+    0.391,
+    0.603
+   ]
+  },
+  {
+   "feat": "mammoclip_b2:avg+max",
+   "dim": 5632,
+   "C": 0.0003,
+   "cv_f1": 0.531,
+   "holdout_f1": 0.5188,
+   "bal_argmax": 0.5408,
+   "bal_sinkhorn": 0.5357,
+   "per_class": [
+    0.542,
+    0.537,
+    0.392,
+    0.604
+   ]
+  },
+  {
+   "feat": "mammoclip_b5:avg",
+   "dim": 4096,
+   "C": 0.003,
+   "cv_f1": 0.5298,
+   "holdout_f1": 0.4962,
+   "bal_argmax": 0.5145,
+   "bal_sinkhorn": 0.5184,
+   "per_class": [
+    0.489,
+    0.538,
+    0.376,
+    0.582
+   ]
+  },
+  {
+   "feat": "mammoclip_b5:avg+max",
+   "dim": 8192,
+   "C": 0.001,
+   "cv_f1": 0.5394,
+   "holdout_f1": 0.5186,
+   "bal_argmax": 0.5359,
+   "bal_sinkhorn": 0.5391,
+   "per_class": [
+    0.507,
+    0.573,
+    0.398,
+    0.596
+   ]
+  }
+ ]
+}
