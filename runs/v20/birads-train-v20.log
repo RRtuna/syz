@@ -1,0 +1,45 @@
+[{"stream_name":"stdout","time":21.229024057,"data":"[   0.0 dk] yarisma: /kaggle/input/competitions/cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma\n"}
+,{"stream_name":"stdout","time":21.966564809,"data":"[   0.0 dk] msr meta: ['/kaggle/input/notebooks/tunaispir/msr-png-egitim1/meta_msr_egitim_1.csv', '/kaggle/input/notebooks/tunaispir/msr-png-egitim2/meta_msr_egitim_2.csv']\n"}
+,{"stream_name":"stdout","time":22.305828371,"data":"[   0.0 dk] MSR goruntu: 34228 olgu: 8557\n"}
+,{"stream_name":"stdout","time":22.725852373,"data":"[   0.0 dk] MSR meme sayisi: 12683 {2: 5135, 1: 3356, 5: 2264, 4: 1928}\n"}
+,{"stream_name":"stdout","time":28.980567152,"data":"[   0.1 dk] ek kaynaklar: {'lumina': {1: 126, 2: 162, 4: 57, 5: 91}, 'mammomx': {1: 549, 2: 589, 4: 694, 5: 373}}\n"}
+,{"stream_name":"stdout","time":38.858958723,"data":"[   0.3 dk] hazir onbellek: None\n"}
+,{"stream_name":"stdout","time":3922.62156621,"data":"[  65.0 dk] onbellek tamam: 41110 hatali: 0 | hazirdan: 0 | yerel kopya: False\n"}
+,{"stream_name":"stdout","time":3923.572619958,"data":"[  65.0 dk] sizinti kaynak bazinda: {'msr': 832}\n"}
+,{"stream_name":"stdout","time":3923.577000834,"data":"[  65.0 dk] sizinti: cos\u003e=0.97 olan harici goruntu: 1132 olgu: 606 | cos dagilimi p50/p99/max: [0.903 0.998] 1.0\n"}
+,{"stream_name":"stdout","time":3923.577271863,"data":"[  65.0 dk]   cos\u003e=0.9: 20629 goruntu\n"}
+,{"stream_name":"stdout","time":3923.577442501,"data":"[  65.0 dk]   cos\u003e=0.95: 4013 goruntu\n"}
+,{"stream_name":"stdout","time":3923.577677352,"data":"[  65.0 dk]   cos\u003e=0.97: 1132 goruntu\n"}
+,{"stream_name":"stdout","time":3923.577863857,"data":"[  65.0 dk]   cos\u003e=0.99: 909 goruntu\n"}
+,{"stream_name":"stdout","time":3923.578060266,"data":"[  65.0 dk]   cos\u003e=0.995: 686 goruntu\n"}
+,{"stream_name":"stdout","time":3923.584901322,"data":"[  65.0 dk] sizinti sonrasi meme: 14492 {2: 5749, 1: 3617, 5: 2571, 4: 2555}\n"}
+,{"stream_name":"stdout","time":3923.824196608,"data":"[  65.0 dk] RAM rss 1.5 GB, bos 28.9 GB\n"}
+,{"stream_name":"stdout","time":3923.84275037,"data":"[  65.0 dk] train: 13385 holdout: 1107 olgu: 744 {2: 494, 1: 252, 5: 195, 4: 166}\n"}
+,{"stream_name":"stdout","time":3923.859042348,"data":"[  65.0 dk] iki tarafli 4/5: 128 meme cikarildi\n"}
+,{"stream_name":"stdout","time":3923.861118591,"data":"[  65.0 dk] guvenilir BI-RADS 2: belirsiz 3968 meme cikarildi; egitim sinif 2 kaynaklari: {'mammomx': 589, 'msr': 536, 'lumina': 162}\n"}
+,{"stream_name":"stdout","time":3923.888069883,"data":"[  65.0 dk] pseudo-label: 0 {} | train: 9289\n"}
+,{"stream_name":"stdout","time":3924.033443826,"data":"[  65.0 dk] Mammo-CLIP indiriliyor: https://huggingface.co/shawn24/Mammo-CLIP/resolve/main/Pre-trained-checkpoints/b2-model-best-epoch-10.tar\n"}
+,{"stream_name":"stdout","time":3937.374847263,"data":"[  65.3 dk] Mammo-CLIP agirliklari yuklendi: 506 tensor\n"}
+,{"stream_name":"stdout","time":3937.427653037,"data":"[  65.3 dk] GPU: 2 ['Tesla T4', 'Tesla T4'] | DataParallel: False | RAM rss 1.9 GB, bos 28.3 GB\n"}
+,{"stream_name":"stdout","time":4945.30879908,"data":"[  82.1 dk] ep 0 loss 1.0276 holdout macroF1 0.5356 sinif [0.57, 0.447, 0.369, 0.756] | RAM rss 9.5 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":5939.880908256,"data":"[  98.6 dk] ep 1 loss 0.8746 holdout macroF1 0.6100 sinif [0.594, 0.493, 0.562, 0.79] | RAM rss 9.5 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":6930.430274187,"data":"[ 115.2 dk] ep 2 loss 0.7988 holdout macroF1 0.6084 sinif [0.589, 0.523, 0.583, 0.739] | RAM rss 9.5 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":7920.59003094,"data":"[ 131.7 dk] ep 3 loss 0.7449 holdout macroF1 0.6212 sinif [0.59, 0.586, 0.516, 0.794] | RAM rss 9.5 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":8913.243272522,"data":"[ 148.2 dk] ep 4 loss 0.6837 holdout macroF1 0.5504 sinif [0.588, 0.479, 0.369, 0.765] | RAM rss 9.5 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":9905.226504837,"data":"[ 164.7 dk] ep 5 loss 0.6015 holdout macroF1 0.6214 sinif [0.582, 0.55, 0.593, 0.76] | RAM rss 9.5 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":10895.353132191,"data":"[ 181.2 dk] ep 6 loss 0.5260 holdout macroF1 0.6249 sinif [0.584, 0.532, 0.628, 0.755] | RAM rss 9.5 GB, bos 26.6 GB\n"}
+,{"stream_name":"stdout","time":11884.433796476,"data":"[ 197.7 dk] ep 7 loss 0.4532 holdout macroF1 0.5852 sinif [0.567, 0.456, 0.585, 0.732] | RAM rss 9.5 GB, bos 26.3 GB\n"}
+,{"stream_name":"stdout","time":12871.290397186,"data":"[ 214.2 dk] ep 8 loss 0.3922 holdout macroF1 0.6145 sinif [0.579, 0.518, 0.61, 0.751] | RAM rss 9.5 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":13859.927373556,"data":"[ 230.6 dk] ep 9 loss 0.3453 holdout macroF1 0.5899 sinif [0.578, 0.445, 0.576, 0.76] | RAM rss 9.5 GB, bos 26.6 GB\n"}
+,{"stream_name":"stdout","time":14850.509749901,"data":"[ 247.2 dk] ep 10 loss 0.3270 holdout macroF1 0.5772 sinif [0.575, 0.403, 0.568, 0.762] | RAM rss 9.5 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":15841.404152363,"data":"[ 263.7 dk] ep 11 loss 0.3153 holdout macroF1 0.5801 sinif [0.577, 0.422, 0.571, 0.751] | RAM rss 9.5 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":15896.662984095,"data":"[ 264.6 dk] holdout TTA macroF1 0.6268 | carpanli 0.6837 | QWK 0.8151 | carpan [0.5  3.67 0.5  0.9 ]\n"}
+,{"stream_name":"stdout","time":15936.419695871,"data":"[ 265.3 dk] test tahmin dagilimi: {4: 217, 2: 209, 1: 199, 5: 175}\n"}
+,{"stream_name":"stdout","time":15936.420307984,"data":"[ 265.3 dk] bitti\n"}
+,{"stream_name":"stderr","time":15965.23253708,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15965.232564891,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15965.562063837,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15965.562091934,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15966.473787597,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15967.691503302,"data":"[NbConvertApp] Writing 506481 bytes to __results__.html\n"}
+]

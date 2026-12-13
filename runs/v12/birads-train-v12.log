@@ -1,0 +1,40 @@
+[{"stream_name":"stdout","time":22.504628379,"data":"[   0.0 dk] yarisma: /kaggle/input/competitions/cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma\n"}
+,{"stream_name":"stdout","time":23.378761118,"data":"[   0.0 dk] msr meta: ['/kaggle/input/notebooks/tunaispir/msr-png-egitim1/meta_msr_egitim_1.csv', '/kaggle/input/notebooks/tunaispir/msr-png-egitim2/meta_msr_egitim_2.csv']\n"}
+,{"stream_name":"stdout","time":23.695936708,"data":"[   0.0 dk] MSR goruntu: 34228 olgu: 8557\n"}
+,{"stream_name":"stdout","time":24.191998587,"data":"[   0.0 dk] MSR meme sayisi: 12683 {2: 5135, 1: 3356, 5: 2264, 4: 1928}\n"}
+,{"stream_name":"stdout","time":40.841265057,"data":"[   0.3 dk] ek kaynaklar: {'inbreast': {1: 67, 2: 220, 4: 43, 5: 57}, 'lumina': {1: 126, 2: 162, 4: 57, 5: 91}, 'mammomx': {1: 549, 2: 589, 4: 694, 5: 373}}\n"}
+,{"stream_name":"stdout","time":41.099313896,"data":"[   0.3 dk] hazir onbellek: /kaggle/input/notebooks/tunaispir/birads-cache-v5/cache\n"}
+,{"stream_name":"stdout","time":1277.942532473,"data":"[  20.9 dk] onbellek tamam: 41884 hatali: 0 | hazirdan: 41884 | yerel kopya: False\n"}
+,{"stream_name":"stdout","time":1278.899043433,"data":"[  20.9 dk] sizinti kaynak bazinda: {'inbreast': 1, 'msr': 832}\n"}
+,{"stream_name":"stdout","time":1278.907738069,"data":"[  20.9 dk] sizinti: cos\u003e=0.97 olan harici goruntu: 1134 olgu: 607 | cos dagilimi p50/p99/max: [0.903 0.998] 1.0\n"}
+,{"stream_name":"stdout","time":1278.907757679,"data":"[  20.9 dk]   cos\u003e=0.9: 21275 goruntu\n"}
+,{"stream_name":"stdout","time":1278.907762856,"data":"[  20.9 dk]   cos\u003e=0.95: 4157 goruntu\n"}
+,{"stream_name":"stdout","time":1278.907767198,"data":"[  20.9 dk]   cos\u003e=0.97: 1134 goruntu\n"}
+,{"stream_name":"stdout","time":1278.907771381,"data":"[  20.9 dk]   cos\u003e=0.99: 909 goruntu\n"}
+,{"stream_name":"stdout","time":1278.907775636,"data":"[  20.9 dk]   cos\u003e=0.995: 686 goruntu\n"}
+,{"stream_name":"stdout","time":1278.913699497,"data":"[  20.9 dk] sizinti sonrasi meme: 14878 {2: 5969, 1: 3684, 5: 2627, 4: 2598}\n"}
+,{"stream_name":"stdout","time":1279.133062857,"data":"[  20.9 dk] RAM rss 1.3 GB, bos 29.0 GB\n"}
+,{"stream_name":"stdout","time":1279.151126467,"data":"[  20.9 dk] train: 13771 holdout: 1107 olgu: 744 {2: 494, 1: 252, 5: 195, 4: 166}\n"}
+,{"stream_name":"stdout","time":1279.18032523,"data":"[  20.9 dk] pseudo-label: 700 {1: 175, 2: 175, 4: 175, 5: 175} | train: 14471\n"}
+,{"stream_name":"stdout","time":1279.327494643,"data":"[  20.9 dk] Mammo-CLIP indiriliyor: https://huggingface.co/shawn24/Mammo-CLIP/resolve/main/Pre-trained-checkpoints/b2-model-best-epoch-10.tar\n"}
+,{"stream_name":"stdout","time":1292.777487426,"data":"[  21.2 dk] Mammo-CLIP agirliklari yuklendi: 506 tensor\n"}
+,{"stream_name":"stdout","time":1292.820735638,"data":"[  21.2 dk] GPU: 2 ['Tesla T4', 'Tesla T4'] | DataParallel: False | RAM rss 1.8 GB, bos 27.7 GB\n"}
+,{"stream_name":"stdout","time":2779.604829827,"data":"[  46.0 dk] ep 0 loss 0.9182 holdout macroF1 0.5725 sinif [0.581, 0.477, 0.46, 0.773] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":4266.764646046,"data":"[  70.7 dk] ep 1 loss 0.7533 holdout macroF1 0.6016 sinif [0.578, 0.513, 0.597, 0.718] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":5750.844517802,"data":"[  95.5 dk] ep 2 loss 0.6852 holdout macroF1 0.6255 sinif [0.604, 0.535, 0.576, 0.787] | RAM rss 7.6 GB, bos 27.2 GB\n"}
+,{"stream_name":"stdout","time":7221.232566904,"data":"[ 120.0 dk] ep 3 loss 0.6294 holdout macroF1 0.6459 sinif [0.614, 0.555, 0.62, 0.794] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":8695.716294846,"data":"[ 144.6 dk] ep 4 loss 0.5503 holdout macroF1 0.6466 sinif [0.612, 0.593, 0.606, 0.776] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":10176.665388681,"data":"[ 169.2 dk] ep 5 loss 0.4832 holdout macroF1 0.6423 sinif [0.617, 0.613, 0.561, 0.778] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":11649.156389664,"data":"[ 193.8 dk] ep 6 loss 0.4170 holdout macroF1 0.6565 sinif [0.619, 0.64, 0.615, 0.753] | RAM rss 7.6 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":13122.02634174,"data":"[ 218.3 dk] ep 7 loss 0.3874 holdout macroF1 0.6838 sinif [0.619, 0.676, 0.647, 0.793] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":14598.957180475,"data":"[ 242.9 dk] ep 8 loss 0.3715 holdout macroF1 0.6709 sinif [0.621, 0.673, 0.617, 0.772] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":14651.654010375,"data":"[ 243.8 dk] holdout TTA macroF1 0.6820 | carpanli 0.6999 | QWK 0.8328 | carpan [0.61 1.35 1.11 1.  ]\n"}
+,{"stream_name":"stdout","time":14689.000061134,"data":"[ 244.4 dk] test tahmin dagilimi: {4: 218, 1: 201, 2: 199, 5: 182}\n"}
+,{"stream_name":"stdout","time":14689.00082662,"data":"[ 244.4 dk] bitti\n"}
+,{"stream_name":"stderr","time":14717.470211406,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14717.470247631,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14717.739061808,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14717.739102919,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14718.592673288,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14719.73805931,"data":"[NbConvertApp] Writing 524026 bytes to __results__.html\n"}
+]

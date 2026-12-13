@@ -1,0 +1,43 @@
+[{"stream_name":"stdout","time":32.078119175,"data":"[   0.0 dk] yarisma: /kaggle/input/competitions/cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma\n"}
+,{"stream_name":"stdout","time":32.655841508,"data":"[   0.0 dk] msr meta: ['/kaggle/input/notebooks/tunaispir/msr-png-egitim1/meta_msr_egitim_1.csv', '/kaggle/input/notebooks/tunaispir/msr-png-egitim2/meta_msr_egitim_2.csv']\n"}
+,{"stream_name":"stdout","time":32.890140015,"data":"[   0.0 dk] MSR goruntu: 34228 olgu: 8557\n"}
+,{"stream_name":"stdout","time":33.144379408,"data":"[   0.0 dk] MSR meme sayisi: 12683 {2: 5135, 1: 3356, 5: 2264, 4: 1928}\n"}
+,{"stream_name":"stdout","time":40.312547435,"data":"[   0.1 dk] ek kaynaklar: {'lumina': {1: 126, 2: 162, 4: 57, 5: 91}, 'mammomx': {1: 549, 2: 589, 4: 694, 5: 373}}\n"}
+,{"stream_name":"stdout","time":40.451714271,"data":"[   0.1 dk] hazir onbellek: /kaggle/input/notebooks/tunaispir/birads-cache-v5/cache\n"}
+,{"stream_name":"stdout","time":1380.253073052,"data":"[  22.5 dk] onbellek tamam: 41110 hatali: 0 | hazirdan: 41110 | yerel kopya: False\n"}
+,{"stream_name":"stdout","time":1381.48220884,"data":"[  22.5 dk] sizinti kaynak bazinda: {'msr': 832}\n"}
+,{"stream_name":"stdout","time":1381.492370922,"data":"[  22.5 dk] sizinti: cos\u003e=0.97 olan harici goruntu: 1132 olgu: 606 | cos dagilimi p50/p99/max: [0.903 0.998] 1.0\n"}
+,{"stream_name":"stdout","time":1381.492615505,"data":"[  22.5 dk]   cos\u003e=0.9: 20629 goruntu\n"}
+,{"stream_name":"stdout","time":1381.492844536,"data":"[  22.5 dk]   cos\u003e=0.95: 4013 goruntu\n"}
+,{"stream_name":"stdout","time":1381.493078824,"data":"[  22.5 dk]   cos\u003e=0.97: 1132 goruntu\n"}
+,{"stream_name":"stdout","time":1381.493325094,"data":"[  22.5 dk]   cos\u003e=0.99: 909 goruntu\n"}
+,{"stream_name":"stdout","time":1381.493559338,"data":"[  22.5 dk]   cos\u003e=0.995: 686 goruntu\n"}
+,{"stream_name":"stdout","time":1381.500873492,"data":"[  22.5 dk] sizinti sonrasi meme: 14492 {2: 5749, 1: 3617, 5: 2571, 4: 2555}\n"}
+,{"stream_name":"stdout","time":1381.732288181,"data":"[  22.5 dk] RAM rss 1.3 GB, bos 29.1 GB\n"}
+,{"stream_name":"stdout","time":1381.754120138,"data":"[  22.5 dk] train: 13385 holdout: 1107 olgu: 744 {2: 494, 1: 252, 5: 195, 4: 166}\n"}
+,{"stream_name":"stdout","time":1381.782997635,"data":"[  22.5 dk] pseudo-label: 600 {1: 150, 2: 150, 4: 150, 5: 150} | train: 13985\n"}
+,{"stream_name":"stdout","time":1381.970910707,"data":"[  22.5 dk] Mammo-CLIP indiriliyor: https://huggingface.co/shawn24/Mammo-CLIP/resolve/main/Pre-trained-checkpoints/b2-model-best-epoch-10.tar\n"}
+,{"stream_name":"stdout","time":1392.180983948,"data":"[  22.7 dk] Mammo-CLIP agirliklari yuklendi: 506 tensor\n"}
+,{"stream_name":"stdout","time":1392.22410922,"data":"[  22.7 dk] GPU: 2 ['Tesla T4', 'Tesla T4'] | DataParallel: False | RAM rss 1.8 GB, bos 27.9 GB\n"}
+,{"stream_name":"stdout","time":2692.290637399,"data":"[  44.3 dk] ep 0 loss 0.9109 holdout macroF1 0.5430 sinif [0.551, 0.294, 0.557, 0.77] | RAM rss 7.6 GB, bos 27.3 GB\n"}
+,{"stream_name":"stdout","time":3979.577317004,"data":"[  65.8 dk] ep 1 loss 0.7550 holdout macroF1 0.5590 sinif [0.549, 0.303, 0.589, 0.795] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":5265.955554237,"data":"[  87.2 dk] ep 2 loss 0.6923 holdout macroF1 0.6572 sinif [0.621, 0.64, 0.588, 0.78] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":6552.410613767,"data":"[ 108.7 dk] ep 3 loss 0.6507 holdout macroF1 0.6115 sinif [0.57, 0.433, 0.679, 0.764] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":7839.000677252,"data":"[ 130.1 dk] ep 4 loss 0.5952 holdout macroF1 0.6444 sinif [0.6, 0.591, 0.582, 0.805] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":9125.665120119,"data":"[ 151.6 dk] ep 5 loss 0.5343 holdout macroF1 0.6017 sinif [0.593, 0.532, 0.5, 0.782] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":10411.055470081,"data":"[ 173.0 dk] ep 6 loss 0.4745 holdout macroF1 0.6326 sinif [0.588, 0.64, 0.574, 0.728] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":11696.422592185,"data":"[ 194.4 dk] ep 7 loss 0.4115 holdout macroF1 0.6528 sinif [0.594, 0.645, 0.619, 0.753] | RAM rss 7.6 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":12981.98561896,"data":"[ 215.8 dk] ep 8 loss 0.3731 holdout macroF1 0.6544 sinif [0.618, 0.638, 0.606, 0.755] | RAM rss 7.6 GB, bos 27.2 GB\n"}
+,{"stream_name":"stdout","time":14267.034144494,"data":"[ 237.2 dk] ep 9 loss 0.3393 holdout macroF1 0.6529 sinif [0.591, 0.642, 0.609, 0.769] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":15551.265713802,"data":"[ 258.7 dk] ep 10 loss 0.3196 holdout macroF1 0.6504 sinif [0.61, 0.632, 0.602, 0.758] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":16835.734808276,"data":"[ 280.1 dk] ep 11 loss 0.3151 holdout macroF1 0.6480 sinif [0.603, 0.618, 0.612, 0.758] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":16880.960093241,"data":"[ 280.8 dk] holdout TTA macroF1 0.6367 | carpanli 0.6706 | QWK 0.8235 | carpan [0.9  1.35 0.67 1.  ]\n"}
+,{"stream_name":"stdout","time":16913.267342626,"data":"[ 281.4 dk] test tahmin dagilimi: {1: 218, 2: 202, 4: 200, 5: 180}\n"}
+,{"stream_name":"stdout","time":16913.269065342,"data":"[ 281.4 dk] bitti\n"}
+,{"stream_name":"stderr","time":16945.495363699,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16945.495392302,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16945.900399307,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16945.90042167,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16946.869584901,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16948.423390731,"data":"[NbConvertApp] Writing 515489 bytes to __results__.html\n"}
+]

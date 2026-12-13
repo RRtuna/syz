@@ -1,0 +1,41 @@
+[{"stream_name":"stdout","time":22.867130028,"data":"[   0.0 dk] yarisma: /kaggle/input/competitions/cicekli-yapay-zeka-ligi-bolum-1-birads-siniflandirma\n"}
+,{"stream_name":"stdout","time":23.792636731,"data":"[   0.0 dk] msr meta: ['/kaggle/input/notebooks/tunaispir/msr-png-egitim1/meta_msr_egitim_1.csv', '/kaggle/input/notebooks/tunaispir/msr-png-egitim2/meta_msr_egitim_2.csv']\n"}
+,{"stream_name":"stdout","time":24.186437638,"data":"[   0.0 dk] MSR goruntu: 34228 olgu: 8557\n"}
+,{"stream_name":"stdout","time":24.466008364,"data":"[   0.0 dk] MSR meme sayisi: 12683 {2: 5135, 1: 3356, 5: 2264, 4: 1928}\n"}
+,{"stream_name":"stdout","time":39.472955762,"data":"[   0.3 dk] ek kaynaklar: {'inbreast': {1: 67, 2: 220, 4: 43, 5: 57}, 'lumina': {1: 126, 2: 162, 4: 57, 5: 91}, 'mammomx': {1: 549, 2: 589, 4: 694, 5: 373}}\n"}
+,{"stream_name":"stdout","time":39.76142968,"data":"[   0.3 dk] hazir onbellek: /kaggle/input/notebooks/tunaispir/birads-cache-v5/cache\n"}
+,{"stream_name":"stdout","time":1096.140135538,"data":"[  17.9 dk] onbellek tamam: 41884 hatali: 0 | hazirdan: 41884 | yerel kopya: False\n"}
+,{"stream_name":"stdout","time":1097.12247492,"data":"[  17.9 dk] sizinti kaynak bazinda: {'inbreast': 1, 'msr': 832}\n"}
+,{"stream_name":"stdout","time":1097.128623335,"data":"[  17.9 dk] sizinti: cos\u003e=0.97 olan harici goruntu: 1134 olgu: 607 | cos dagilimi p50/p99/max: [0.903 0.998] 1.0\n"}
+,{"stream_name":"stdout","time":1097.128959287,"data":"[  17.9 dk]   cos\u003e=0.9: 21275 goruntu\n"}
+,{"stream_name":"stdout","time":1097.129224145,"data":"[  17.9 dk]   cos\u003e=0.95: 4157 goruntu\n"}
+,{"stream_name":"stdout","time":1097.129436635,"data":"[  17.9 dk]   cos\u003e=0.97: 1134 goruntu\n"}
+,{"stream_name":"stdout","time":1097.129643866,"data":"[  17.9 dk]   cos\u003e=0.99: 909 goruntu\n"}
+,{"stream_name":"stdout","time":1097.129853528,"data":"[  17.9 dk]   cos\u003e=0.995: 686 goruntu\n"}
+,{"stream_name":"stdout","time":1097.136566498,"data":"[  17.9 dk] sizinti sonrasi meme: 14878 {2: 5969, 1: 3684, 5: 2627, 4: 2598}\n"}
+,{"stream_name":"stdout","time":1097.357160458,"data":"[  17.9 dk] RAM rss 1.3 GB, bos 29.0 GB\n"}
+,{"stream_name":"stdout","time":1097.375426852,"data":"[  17.9 dk] train: 13771 holdout: 1107 olgu: 744 {2: 494, 1: 252, 5: 195, 4: 166}\n"}
+,{"stream_name":"stdout","time":1097.530692619,"data":"[  17.9 dk] Mammo-CLIP indiriliyor: https://huggingface.co/shawn24/Mammo-CLIP/resolve/main/Pre-trained-checkpoints/b2-model-best-epoch-10.tar\n"}
+,{"stream_name":"stdout","time":1110.266852853,"data":"[  18.1 dk] Mammo-CLIP agirliklari yuklendi: 506 tensor\n"}
+,{"stream_name":"stdout","time":1110.309781898,"data":"[  18.1 dk] GPU: 2 ['Tesla T4', 'Tesla T4'] | DataParallel: False | RAM rss 1.8 GB, bos 27.8 GB\n"}
+,{"stream_name":"stdout","time":2653.542506054,"data":"[  43.8 dk] ep 0 loss 1.2043 holdout macroF1 ham 0.5399 ema 0.5251 sinif(ema) [0.558, 0.249, 0.533, 0.76] | RAM rss 8.1 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":4198.770613939,"data":"[  69.6 dk] ep 1 loss 0.9935 holdout macroF1 ham 0.5312 ema 0.5400 sinif(ema) [0.563, 0.268, 0.545, 0.784] | RAM rss 8.1 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":5739.855171406,"data":"[  95.3 dk] ep 2 loss 0.9251 holdout macroF1 ham 0.5635 ema 0.5841 sinif(ema) [0.576, 0.373, 0.597, 0.791] | RAM rss 8.1 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":7282.341201141,"data":"[ 121.0 dk] ep 3 loss 0.8433 holdout macroF1 ham 0.6081 ema 0.5940 sinif(ema) [0.579, 0.395, 0.598, 0.804] | RAM rss 8.1 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":8826.458187923,"data":"[ 146.7 dk] ep 4 loss 0.7621 holdout macroF1 ham 0.6282 ema 0.6137 sinif(ema) [0.588, 0.457, 0.609, 0.801] | RAM rss 8.1 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":10367.886735966,"data":"[ 172.4 dk] ep 5 loss 0.6728 holdout macroF1 ham 0.6299 ema 0.6107 sinif(ema) [0.586, 0.459, 0.609, 0.79] | RAM rss 8.1 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":11914.164223443,"data":"[ 198.2 dk] ep 6 loss 0.5802 holdout macroF1 ham 0.6429 ema 0.6118 sinif(ema) [0.586, 0.493, 0.602, 0.767] | RAM rss 8.1 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":13448.622098157,"data":"[ 223.8 dk] ep 7 loss 0.4914 holdout macroF1 ham 0.6279 ema 0.6162 sinif(ema) [0.594, 0.535, 0.588, 0.747] | RAM rss 8.1 GB, bos 26.7 GB\n"}
+,{"stream_name":"stdout","time":14988.02106811,"data":"[ 249.4 dk] ep 8 loss 0.4561 holdout macroF1 ham 0.6256 ema 0.6244 sinif(ema) [0.602, 0.568, 0.584, 0.744] | RAM rss 8.1 GB, bos 26.8 GB\n"}
+,{"stream_name":"stdout","time":16530.149358409,"data":"[ 275.1 dk] ep 9 loss 0.4412 holdout macroF1 ham 0.6364 ema 0.6312 sinif(ema) [0.609, 0.59, 0.584, 0.743] | RAM rss 8.1 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":16580.065425563,"data":"[ 276.0 dk] [raw] notta: holdout macroF1 0.6429 | dengeli argmax 0.6696 sinkhorn 0.6713 | QWK 0.8025\n"}
+,{"stream_name":"stdout","time":16675.68136994,"data":"[ 277.5 dk] [raw] tta: holdout macroF1 0.6399 | dengeli argmax 0.6650 sinkhorn 0.6723 | QWK 0.8060\n"}
+,{"stream_name":"stdout","time":16675.691445685,"data":"[ 277.5 dk] test (tta, sinkhorn) tahmin dagilimi: {1: 223, 2: 165, 4: 213, 5: 199}\n"}
+,{"stream_name":"stdout","time":16675.692198551,"data":"[ 277.5 dk] bitti\n"}
+,{"stream_name":"stderr","time":16704.651516374,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16704.651542897,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16704.939503622,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16704.939532188,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16705.798764221,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16706.982882758,"data":"[NbConvertApp] Writing 471508 bytes to __results__.html\n"}
+]

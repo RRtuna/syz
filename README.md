@@ -80,11 +80,12 @@ inversion, resize to 1536 px). Only the PNG is written.
 - A bounded semaphore keeps at most 24 DICOMs in flight, so the worker pool cannot run out of memory.
 - Only cases labelled 1/2/4/5 are decoded. Other entries are drained and discarded.
 
-VinDr-Mammo is fetched from PhysioNet with `wget` exactly as PhysioNet documents, split across three parallel CPU
-kernels plus resume rounds that skip finished images, to fit Kaggle's 12-hour limit
-([`vindr_png_a` … `vindr_png_f`](kaggle_notebooks)). The PhysioNet password
-comes from Kaggle Secrets and never appears in code or output, and the converted images stay in a private dataset,
-as the data use agreement requires.
+VinDr-Mammo comes from PhysioNet. The first attempt ran inside Kaggle kernels
+([`vindr_png_a` … `vindr_png_f`](kaggle_notebooks)), but kernels pushed from the CLI cannot read Kaggle Secrets,
+so the credentialed download was unreliable there. [`tools/vindr_yerel.py`](tools/vindr_yerel.py) does the same
+job on a local machine instead: it asks for the PhysioNet password without echoing it, downloads each DICOM with
+`curl`/`wget`, converts it in memory the same way, resumes where it stopped, and uploads the PNGs to a **private**
+Kaggle dataset, as the data use agreement requires.
 
 ### 2. Turning patient labels into breast labels
 
@@ -152,7 +153,25 @@ through a single-view fallback (the same image in both branches).
 - **Validation.** 10 % of MammosighTR patients, chosen by an MD5 hash of the patient ID, so the holdout stays the
   same across every version even when the data or the leakage threshold changes.
 
-### 7. Offline CPU inference
+### 7. What worked and what did not
+
+Twenty-three versions, each an A/B test against an earlier one on the same fixed holdout. The useful lessons:
+
+- **Pseudo-labels help only with a strong teacher.** Labels for the unlabelled competition images come from our own
+  Sinkhorn-balanced ensemble, never from outside the image ([`src/make_pseudo.py`](src/make_pseudo.py), the 150–175
+  most confident breasts per class). With a 4–5 model ensemble as teacher: +0.008 (v11), then +0.010 in a second
+  round (v12). With a single model as teacher: no gain (v14). This matches the Noisy Student finding that teacher
+  quality matters.
+- **Do not throw away ambiguous labels; model them.** Dropping every BI-RADS 2 breast whose side is unknown (v20)
+  removed most of the class-2 signal: case-level BI-RADS 2 sensitivity fell from 0.66 to 0.58. Keeping them with
+  the case-level MIL loss (v16) raised it to 0.78.
+- **Resolution helps the attention-MIL model.** 1280×640 added +0.021 to v15 (v17) and +0.010 to v16 (v19).
+- **Seed noise is about ±0.01.** The same recipe with another seed moved balanced F1 from 0.699 to 0.681 (v6 vs v10),
+  so smaller differences are not treated as real.
+- **No gain:** a breast-density auxiliary head with an EMD loss (v9), weight EMA (v7), and adding VinDr-Mammo on top
+  of the MIL model (v21, v22).
+
+### 8. Offline CPU inference
 
 [`infer.py`](infer.py) is the whole final-round workflow in one command.
 
@@ -174,23 +193,44 @@ through a single-view fallback (the same image in both branches).
 
 **Final Kaggle submission: v21 with Sinkhorn balancing. Private leaderboard 0.7225 Macro F1, public 0.7199.**
 
-Every training run logs its holdout metrics to [`results/`](results). Macro F1 below is plain argmax on the
-MammosighTR holdout, without any tuned multipliers.
+Logs, holdout probabilities and metrics of every run are in [`runs/`](runs); ensemble comparisons are in
+[`submissions/`](submissions). Two metrics on the MammosighTR holdout (1,107 breasts from v6 on):
 
-| Run | Change | Train breasts | Holdout breasts | Macro F1 | QWK |
-|---|---|---:|---:|---:|---:|
-| v1 | MammosighTR set 1, ImageNet EfficientNet-B2 | 4,165 | 467 | 0.607 | 0.831 |
-| v2 | + MammosighTR set 2, LUMINA, INbreast | 11,249 | 1,174 | 0.630 | 0.820 |
-| v3 | + Mammo-MX, 10 epochs | 13,446 | 1,181 | 0.657 | 0.829 |
-| v6 | Mammo-CLIP init, frozen BN, split learning rates, fixed hash holdout | 13,771 | 1,107 | **0.674** | 0.831 |
-| v7 | + weight EMA | 13,771 | 1,107 | 0.657 | 0.812 |
-| v8 | 1280×640 input | 13,766 | 1,107 | 0.649 | 0.805 |
-| v20 | attention-MIL pool, only side-known BI-RADS 2 | 9,289 | 1,107 | 0.627 | 0.815 |
-| v21 | attention-MIL + case-level MIL loss + VinDr-Mammo | 14,847 | 1,107 | 0.668 | 0.820 |
-| v22 | v21 with a larger VinDr BI-RADS 2 subset | 15,291 | 1,107 | 0.664 | 0.822 |
+- **Balanced F1**, the one used for decisions: Macro F1 on class-balanced subsamples of the holdout after Sinkhorn
+  balancing, which mirrors the 200-per-class test set ([`src/balance_eval.py`](src/balance_eval.py)).
+- **Raw F1**: plain argmax on the whole (imbalanced) holdout.
 
-The final-round package averages v17 (1280×640), v18 and v22 (1024×512): **0.709** Macro F1 on balanced
-subsamples of the same holdout (v17 0.697, v18 0.687, v22 0.683).
+| Run | Change | Balanced F1 | Raw F1 |
+|---|---|---:|---:|
+| v1 | MammosighTR set 1, ImageNet EfficientNet-B2 | — | 0.607* |
+| v2 | + MammosighTR set 2, LUMINA, INbreast | — | 0.630* |
+| v3 | + Mammo-MX, 10 epochs | — | 0.657* |
+| v4 | 16 epochs | — | 0.659* |
+| v6 | Mammo-CLIP init, frozen BN, split learning rates, fixed hash holdout | 0.699 | 0.674 |
+| v7 | + weight EMA | 0.684 | 0.657 |
+| v8 | 1280×640 input | 0.687 | 0.649 |
+| v9 | + breast-density auxiliary head, EMD loss | 0.672 | 0.640 |
+| v10 | v6 recipe, another seed | 0.681 | 0.661 |
+| v11 | v10 + pseudo-labels from a 4-model ensemble | 0.689 | 0.666 |
+| v12 | second round of pseudo-labels | **0.709** | **0.682** |
+| v13 | clean baseline: no INbreast, no pseudo-labels | 0.678 | 0.654 |
+| v14 | v13 + pseudo-labels from a single model | 0.676 | 0.637 |
+| v15 | v13 + attention-MIL pooling | 0.676 | 0.644 |
+| v16 | v15 + case-level MIL loss for side-unknown BI-RADS 2 | 0.684 | 0.652 |
+| v17 | v15 at 1280×640 | 0.697 | 0.648 |
+| v18 | v16, another seed | 0.687 | 0.663 |
+| v19 | v16 at 1280×640 | 0.694 | 0.676 |
+| v20 | v15, side-unknown labels dropped | —† | 0.627 |
+| v21 | v16 + VinDr-Mammo | 0.687 | 0.668 |
+| v22 | v21 with a larger VinDr subset | 0.683 | 0.664 |
+
+\* Random holdout of 467–1,181 breasts, not comparable with v6 onwards.
+
+† Scored on the label-reliable subset only: 0.725, against 0.748 for v16.
+
+v6–v12 trained with the Kaggle copy of INbreast, which is not an official source, so the final models come from the
+clean line (v13 onwards). The final-round package averages v17 (1280×640), v18 and v22 (1024×512): **0.709**
+balanced F1, against 0.697 for the best clean single model.
 
 A frozen-encoder linear probe ([`probe_v1`](kaggle_notebooks/probe_v1/probe_v1.py)) on the same holdout scored
 0.519 for Mammo-CLIP B2 against 0.511 for ImageNet B2: mammography pretraining gives a small but measurable head
@@ -198,7 +238,7 @@ start before any fine-tuning.
 
 **Caveats, stated up front:**
 
-- v1–v3 used a random holdout; v6 onwards use the fixed hash holdout. Compare numbers within each group.
+- The holdout picks the best epoch and the ensemble members, so the best numbers are slightly optimistic.
 - The public leaderboard scores 20 % of the 800 test breasts, about 160 samples, so a couple of points of difference
   is noise. Private and public agree here (0.7225 vs 0.7199).
 - **v23 is excluded.** It added a 1,300-breast TeknoLig set from Kaggle (`alphanzcan/teknolig-birads`), but that
@@ -207,7 +247,8 @@ start before any fine-tuning.
   depend on labels and stand.
 - An earlier four-model ensemble scored 0.684 public; its card is in
   [`models/BIRADS_model_0684`](models/BIRADS_model_0684/README.md).
-- Weights are not in the repository yet (see the roadmap).
+- Weights are not in the repository yet (see the roadmap). The v9–v14 weights were lost with a teammate's Kaggle
+  account; their logs and probabilities are kept in `runs/`.
 
 ## Data
 
@@ -217,7 +258,7 @@ start before any fine-tuning.
 | VinDr-Mammo | Vietnam, *Sci Data* 2023 | 1,907 | [PhysioNet](https://physionet.org/content/vindr-mammo/1.0.0/), credentialed access, Restricted Health Data License 1.5.0 |
 | Mammo-MX | Mexico, 2025 | 2,205 | [Zenodo 10.5281/zenodo.17740027](https://zenodo.org/records/17740027), CC BY 4.0 |
 | LUMINA | Istanbul, CVPR 2026 | 436 | [Kaggle](https://www.kaggle.com/datasets/phy710/lumina-mammography-dataset), CC BY-NC 4.0 |
-| INbreast | Portugal, 2012 | v2–v8 only | Dropped from v13 on: the Kaggle copy is not an official source |
+| INbreast | Portugal, 2012 | v2–v12 only | Dropped from v13 on: the Kaggle copy is not an official source |
 
 Pretrained weights: [Mammo-CLIP](https://huggingface.co/shawn24/Mammo-CLIP) B2 image encoder, CC BY-NC-SA 4.0.
 
@@ -234,15 +275,15 @@ Rules the pipeline enforces (full list in [`baslangic.md`](baslangic.md) §0):
 The training set is tens of gigabytes of medical images under four different licences. The VinDr-Mammo agreement
 forbids sharing the data, LUMINA is non-commercial, and the competition images may not be redistributed. So the
 repository holds the code that **rebuilds** the training set from the official hosts instead of the images
-themselves. On Kaggle, in this order:
+themselves. In this order:
 
 | Step | Kernel | Output |
 |---|---|---|
 | 1 | [`msr_png1`](kaggle_notebooks/msr_png1), [`msr_png2`](kaggle_notebooks/msr_png2) | MammosighTR PNGs + `meta_msr_egitim_{1,2}.csv` |
 | 2 | [`mammomx_png`](kaggle_notebooks/mammomx_png) | Mammo-MX PNGs + `meta_mammomx.csv` |
-| 3 | [`vindr_png_a` … `vindr_png_f`](kaggle_notebooks) | VinDr-Mammo PNGs (needs PhysioNet credentials as the Kaggle Secret `PHYSIONET_PASS`) |
-| 4 | [`cache_v5`](kaggle_notebooks/cache_v5), [`cache_v8`](kaggle_notebooks/cache_v8) | preprocessed 1024×512 / 1280×640 cache (CPU) |
-| 5 | [`train_v21`](kaggle_notebooks/train_v21), [`train_v22`](kaggle_notebooks/train_v22) | `model.pt`, `config.json`, `result.json`, `leak_report.csv` |
+| 3 | [`tools/vindr_yerel.py`](tools/vindr_yerel.py), run locally | VinDr-Mammo PNGs in a private Kaggle dataset (needs PhysioNet credentialed access) |
+| 4 | [`cache_v5n`](kaggle_notebooks/cache_v5n), [`cache_v8n`](kaggle_notebooks/cache_v8n) | preprocessed 1024×512 / 1280×640 cache without INbreast (CPU) |
+| 5 | [`train_v17`](kaggle_notebooks/train_v17), [`train_v18`](kaggle_notebooks/train_v18), [`train_v22`](kaggle_notebooks/train_v22) | `model.pt`, `config.json`, `result.json`, `leak_report.csv` (GPU) |
 
 ## Repository layout
 
@@ -251,20 +292,26 @@ infer.py                      offline CPU inference: ONNX ensemble + TTA + Sinkh
 requirements.txt              inference dependencies (numpy, opencv, onnxruntime)
 src/preprocess.py             shared preprocessing (identical in training and inference)
 src/export_onnx.py            PyTorch → ONNX opset 17, both model heads
+src/balance_eval.py           compare argmax / multipliers / Sinkhorn / Hungarian on balanced holdout subsamples
+src/ensemble.py               pick ensemble members on the holdout, write a candidate submission
+src/make_pseudo.py            pseudo-labels from ensemble test probabilities
+tools/vindr_yerel.py          VinDr-Mammo download + conversion on a local machine
 models/v17, v18, v22/         config.json of the final-round ensemble (put model.onnx next to each)
 models/BIRADS_model_0684/     model card of an earlier ensemble
-results/                      result.json / config.json of every training run
+runs/                         logs, metrics and holdout / test probabilities of every training run
+submissions/                  ensemble comparisons, candidate submissions and the final one
+reports/, research_notes/     literature and dataset research behind the design decisions (Turkish)
 kaggle_notebooks/
   msr_probe/                  first look inside the MammosighTR zip stream
   msr_png1/, msr_png2/        MammosighTR DICOM stream → PNG
   mammomx_png/                Mammo-MX from Zenodo → PNG
   vindr_png*/                 VinDr-Mammo from PhysioNet → PNG (7 kernels)
-  cache_v5/, cache_v8/        preprocessing cache (CPU)
+  cache_v5*/, cache_v8*/      preprocessing cache (CPU); the `n` versions exclude INbreast
   train/ … train_v23/         two-view training, one folder per version (GPU)
+  arkadas_hesap.sh            run a training folder on a teammate's Kaggle account
   probe_v1/                   linear probe: ImageNet vs Mammo-CLIP encoders
   eval_teknolig/              leakage + score check on an external set (see caveats)
 baslangic.md                  full design document and rules (Turkish)
-citlembikler/                 starter notebook shared by another team (reference only)
 ```
 
 ## Quickstart
@@ -308,6 +355,8 @@ SMOKE=1 K_INPUT=./data K_CACHE=./cache K_OUT=./out python kaggle_notebooks/train
 - [ ] Turn the attention-MIL weights into per-pixel heatmaps, so a radiologist can see which region drove each
       prediction.
 - [ ] Re-run v23 with the real labels of the 1,300-breast TeknoLig set once they are available.
+- [ ] Rebuild the pseudo-label line (v11–v12) on the clean models: it gave the best single model, but its teacher
+      still used INbreast.
 - [ ] Patient-grouped 5-fold CV instead of a single 10 % holdout.
 - [ ] Unit tests for `preprocess.py` and `infer.py`; English version of the design document.
 
@@ -318,7 +367,8 @@ SMOKE=1 K_INPUT=./data K_CACHE=./cache K_OUT=./out python kaggle_notebooks/train
   hosting VinDr-Mammo.
 - The authors of Mammo-CLIP, for releasing pretrained mammography encoders.
 - Çiçekli AI, for organising TeknoLig 2026.
-- The team behind the CitlembiklerOSS starter notebook, kept in `citlembikler/` as a reference.
+- The team behind the [CitlembiklerOSS starter notebook](https://www.kaggle.com/code/drkkahraman/citlembikleross-sponsored-by-dorukkdev),
+  an early reference for the two-view setup.
 
 ## License
 

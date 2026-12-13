@@ -1,0 +1,19 @@
+{
+  "id": "conisinsvemia/birads-cache-v8n",
+  "title": "birads-cache-v8n",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "phy710/lumina-mammography-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "tunaispir/msr-png-egitim1",
+    "tunaispir/msr-png-egitim2",
+    "tunaispir/mammomx-png"
+  ]
+}

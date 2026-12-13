@@ -1,0 +1,44 @@
+[{"stream_name":"stdout","time":23.482670682,"data":"[   0.1 dk] yarisma: None\n"}
+,{"stream_name":"stdout","time":23.484087824,"data":"[   0.1 dk] msr meta: ['/kaggle/input/notebooks/tunaispir/msr-png-egitim1/meta_msr_egitim_1.csv', '/kaggle/input/notebooks/tunaispir/msr-png-egitim2/meta_msr_egitim_2.csv']\n"}
+,{"stream_name":"stdout","time":23.857554396,"data":"[   0.1 dk] MSR goruntu: 34228 olgu: 8557\n"}
+,{"stream_name":"stdout","time":24.288802595,"data":"[   0.1 dk] MSR meme sayisi: 12683 {2: 5135, 1: 3356, 5: 2264, 4: 1928}\n"}
+,{"stream_name":"stdout","time":30.530511389,"data":"[   0.2 dk] ek kaynaklar: {'lumina': {1: 126, 2: 162, 4: 57, 5: 91}, 'mammomx': {1: 549, 2: 589, 4: 694, 5: 373}}\n"}
+,{"stream_name":"stdout","time":30.732177322,"data":"[   0.2 dk] hazir onbellek: /kaggle/input/notebooks/tunaispir/birads-cache-v5/cache\n"}
+,{"stream_name":"stdout","time":1343.917444781,"data":"[  22.1 dk] onbellek tamam: 39510 hatali: 0 | hazirdan: 39510 | yerel kopya: False\n"}
+,{"stream_name":"stdout","time":1344.680895581,"data":"[  22.1 dk] NO_COMP: sizinti listesi gomulu: 606 olgu\n"}
+,{"stream_name":"stdout","time":1344.700508215,"data":"[  22.1 dk] sizinti kaynak bazinda: {'msr': 832}\n"}
+,{"stream_name":"stdout","time":1344.705429783,"data":"[  22.1 dk] sizinti: cos\u003e=0.97 olan harici goruntu: 1 olgu: 606 | cos dagilimi p50/p99/max: [0.577 0.836] 1.0\n"}
+,{"stream_name":"stdout","time":1344.705450504,"data":"[  22.1 dk]   cos\u003e=0.9: 1 goruntu\n"}
+,{"stream_name":"stdout","time":1344.705456141,"data":"[  22.1 dk]   cos\u003e=0.95: 1 goruntu\n"}
+,{"stream_name":"stdout","time":1344.705461072,"data":"[  22.1 dk]   cos\u003e=0.97: 1 goruntu\n"}
+,{"stream_name":"stdout","time":1344.705465705,"data":"[  22.1 dk]   cos\u003e=0.99: 1 goruntu\n"}
+,{"stream_name":"stdout","time":1344.705676115,"data":"[  22.1 dk]   cos\u003e=0.995: 1 goruntu\n"}
+,{"stream_name":"stdout","time":1344.712981665,"data":"[  22.1 dk] sizinti sonrasi meme: 14492 {2: 5749, 1: 3617, 5: 2571, 4: 2555}\n"}
+,{"stream_name":"stdout","time":1344.947375525,"data":"[  22.1 dk] RAM rss 1.3 GB, bos 29.1 GB\n"}
+,{"stream_name":"stdout","time":1344.96783381,"data":"[  22.1 dk] train: 13385 holdout: 1107 olgu: 744 {2: 494, 1: 252, 5: 195, 4: 166}\n"}
+,{"stream_name":"stdout","time":1344.997909033,"data":"[  22.1 dk] pseudo-label: 0 {} | train: 13385\n"}
+,{"stream_name":"stdout","time":1345.150780897,"data":"[  22.1 dk] Mammo-CLIP indiriliyor: https://huggingface.co/shawn24/Mammo-CLIP/resolve/main/Pre-trained-checkpoints/b2-model-best-epoch-10.tar\n"}
+,{"stream_name":"stdout","time":1366.213271292,"data":"[  22.5 dk] Mammo-CLIP agirliklari yuklendi: 506 tensor\n"}
+,{"stream_name":"stdout","time":1366.268569454,"data":"[  22.5 dk] GPU: 2 ['Tesla T4', 'Tesla T4'] | DataParallel: False | RAM rss 1.7 GB, bos 27.9 GB\n"}
+,{"stream_name":"stdout","time":2635.209565158,"data":"[  43.6 dk] ep 0 loss 0.9224 holdout macroF1 0.5038 sinif [0.578, 0.429, 0.277, 0.732] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":3896.820280634,"data":"[  64.6 dk] ep 1 loss 0.7982 holdout macroF1 0.5170 sinif [0.553, 0.217, 0.539, 0.759] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":5155.715218333,"data":"[  85.6 dk] ep 2 loss 0.7243 holdout macroF1 0.5994 sinif [0.583, 0.494, 0.547, 0.773] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":6415.825266473,"data":"[ 106.6 dk] ep 3 loss 0.6788 holdout macroF1 0.5852 sinif [0.574, 0.439, 0.578, 0.75] | RAM rss 7.6 GB, bos 27.0 GB\n"}
+,{"stream_name":"stdout","time":7675.289352127,"data":"[ 127.6 dk] ep 4 loss 0.6350 holdout macroF1 0.5801 sinif [0.592, 0.412, 0.525, 0.791] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":8935.518954855,"data":"[ 148.6 dk] ep 5 loss 0.5688 holdout macroF1 0.5873 sinif [0.587, 0.44, 0.596, 0.726] | RAM rss 7.6 GB, bos 27.2 GB\n"}
+,{"stream_name":"stdout","time":10193.892045534,"data":"[ 169.6 dk] ep 6 loss 0.5057 holdout macroF1 0.6325 sinif [0.593, 0.563, 0.626, 0.749] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":11450.554393391,"data":"[ 190.5 dk] ep 7 loss 0.4455 holdout macroF1 0.6297 sinif [0.582, 0.585, 0.615, 0.737] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":12708.561933939,"data":"[ 211.5 dk] ep 8 loss 0.3868 holdout macroF1 0.6311 sinif [0.579, 0.56, 0.615, 0.771] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":13966.668471726,"data":"[ 232.5 dk] ep 9 loss 0.3536 holdout macroF1 0.6138 sinif [0.576, 0.501, 0.624, 0.754] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":15225.413510104,"data":"[ 253.5 dk] ep 10 loss 0.3316 holdout macroF1 0.6427 sinif [0.569, 0.605, 0.635, 0.763] | RAM rss 7.6 GB, bos 27.1 GB\n"}
+,{"stream_name":"stdout","time":16483.274770713,"data":"[ 274.4 dk] ep 11 loss 0.3231 holdout macroF1 0.6438 sinif [0.571, 0.608, 0.633, 0.763] | RAM rss 7.6 GB, bos 26.9 GB\n"}
+,{"stream_name":"stdout","time":16530.827334053,"data":"[ 275.2 dk] holdout TTA macroF1 0.6438 | carpanli 0.6672 | QWK 0.8224 | carpan [1.   1.65 0.74 1.49]\n"}
+,{"stream_name":"stdout","time":16530.851094539,"data":"[ 275.2 dk] test tahmin dagilimi: {}\n"}
+,{"stream_name":"stdout","time":16530.85194987,"data":"[ 275.2 dk] bitti\n"}
+,{"stream_name":"stderr","time":16558.881589704,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16558.881625989,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16559.140803879,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16559.140835053,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16560.026703901,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16561.3355504,"data":"[NbConvertApp] Writing 501189 bytes to __results__.html\n"}
+]

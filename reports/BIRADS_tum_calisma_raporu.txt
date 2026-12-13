@@ -1,0 +1,232 @@
+=====================================================================
+SYZ - CICEKLI TEKNOLIG 2026, 5. ETAP: BI-RADS SINIFLANDIRMA
+Bugune kadar yapilan her sey ve yontemler (7 Kasim 2026)
+=====================================================================
+
+0. OZET
+---------------------------------------------------------------------
+Gorev: mamografiden meme duzeyinde BI-RADS 1/2/4/5 siniflandirmasi,
+metrik Macro F1. Girdi: bir memenin iki gorunumu (CC + MLO).
+Yarismada egitim verisi yok; yalniz 800 test ornegi var (sinif basina
+200). Bu yuzden egitim harici veriyle yapildi, model secimi kendi
+dogrulama setimizle (MSR holdout, 1107 meme).
+
+Guncel durum (dengeli Sinkhorn Macro F1, kendi dogrulamamiz):
+  - birads_temiz_v17v18.zip : 0,705  (INbreast'siz, kurallara uygun)
+  - birads_temiz_v15v16.zip : 0,694  (onceki temiz paket)
+  - birads_yedek_v6v7v8.zip : 0,713  (INbreast'li; yalniz yedek)
+Yarisma testindeki gercek skorumuz BILINMIYOR: yarismaya hicbir
+gonderim yapilmadi (kullanici karari: son modele kadar gonderim yok).
+
+1. DEGISMEZ KURALLAR VE KULLANICI KARARLARI
+---------------------------------------------------------------------
+ 1. Sizinti yasak: yarisma goruntusunun sinifi goruntu disindan alinmaz.
+    Yarisma verisi buyuk ihtimalle MammosighTR arsivinden; harici veride
+    ortusen goruntuler egitimden cikarilir.
+ 2. Yalnizca resmi kaynaklar; lisansi supheli kopyalar kullanilmaz
+    (ornegin Kaggle'daki VinDr PNG kopyalari, orvile INbreast kopyasi).
+ 3. Ayni hastanin tum goruntuleri ayni tarafta (egitim/dogrulama).
+ 4. 28 Ekim 2026'dan beri Saglik Bakanligi / MammosighTR verisi serbest.
+ - Yarisma gonderimi: son modele kadar HICBIR gonderim yapilmaz.
+ - Hicbir Kaggle kernel'i private yapilmaz (5 Kasim karari).
+ - INbreast (orvile kopyasi) resmi kaynak degil -> v13'ten itibaren yok.
+ - Mammo-FM kullanilmaz (akademik ozel lisans).
+ - conisinsvemia hesabi yarisma kurallarini KABUL ETMEDI (kullanici
+   karari) -> o hesapta "NO_COMP" modu: yarisma verisi yok, sizinti
+   listesi koda gomulu, test tahmini kernel'de yapilmaz.
+ - Token/parola asla koda, commit'e veya dosyaya yazilmaz.
+
+2. VERI
+---------------------------------------------------------------------
+Kaynak                      Meme     Durum / not
+MammosighTR (Egitim 1+2)    ~13 bin  Saglik Bakanligi, resmi. Etiket OLGU
+                                     duzeyinde. BI-RADS 1 ~3350, 2 ~5500,
+                                     4 ~1930, 5 ~2260
+Mammo-MX (Zenodo, CC BY)    2205     B1, B4, B5, B2 parca VII
+LUMINA (Kaggle)             436      BILATERAL satirlar L ve R'ye acildi
+INbreast (orvile kopyasi)   -        v12'ye kadar vardi; v13+ yok
+VinDr-Mammo (PhysioNet)     indirme  Meme duzeyinde BI-RADS; ~2337 BI-RADS
+                            suruyor  2, 381 BI-RADS 4, 113 BI-RADS 5,
+                                     ~6700 BI-RADS 1 meme (13406 goruntu)
+
+Olgu etiketinden meme etiketine kural:
+ - BI-RADS 1 olgusu: iki meme de 1.
+ - BI-RADS 4/5: yalniz bulgulu meme (quad_R / quad_L sutunlarindan);
+   karsi meme etiketsiz sayilir, kullanilmaz.
+ - BI-RADS 2: bulgunun tarafi cogunlukla bilinmiyor (olgularin ~%81'inde
+   kadran yok). Taraf biliniyorsa yalniz o meme; bilinmiyorsa iki meme
+   de agirlik 0,5 ile (v6-v15), v16'dan itibaren olgu duzeyi MIL kaybi.
+
+Sizinti kontrolu: kucuk resim kosinus benzerligi >= 0,97 olan harici
+olgular egitimden cikarildi (606 olgu). Sizinti raporuna gore 800 test
+orneginin 545'inin MSR'de neredeyse ayni kopyasi var; bu yuzden
+ortusmeyi cikarmayan modeller yarisma tablosunda sisirilmis cikar.
+
+Dogrulama: MSR olgularinin %10'u, olgu kimliginin md5 hash'ine bagli
+(seed 42), 1107 meme (1:252, 2:494, 4:166, 5:195). Tum surumlerde ayni.
+
+3. ON ISLEME (src/preprocess.py; egitim ve tahminde ORTAK)
+---------------------------------------------------------------------
+Ters (beyaz arka planli) goruntuyu duzelt -> yuzdelik germe -> esikle
+meme maskesi + en buyuk bilesen (yazi/etiket disarida kalir) -> sinirlayici
+kutuyla kirp -> gogus duvari solda olacak sekilde cevir -> 1024x512
+(v17/v19'da 1280x640). DICOM'lar 8-bit PNG'ye (uzun kenar 1536)
+donusturulur. On isleme onbellegi ayri CPU kernel'inde uretilir
+(cache_v5, cache_v8, temiz surumler cache_v5n / cache_v8n).
+
+4. MIMARI
+---------------------------------------------------------------------
+ - Kodlayici: timm tf_efficientnet_b2, tek kanalli girdi; CC ve MLO
+   AYNI agirliklari paylasir (siyam). Baslangic agirligi Mammo-CLIP B2
+   (mamografi goruntu-rapor on egitimi; lisans CC BY-NC-SA 4.0,
+   yalniz ticari olmayan arastirma). Checkpoint kod calistirmayan
+   izin listeli unpickler ile okunur.
+ - Bas (v6-v14): iki gorunumun kuresel ortalama havuzu (GAP) birlestirilip
+   MLP.
+ - Bas (v15+): GAP(CC) + GAP(MLO) + iki gorunumun 4. asama jetonlari
+   uzerinde ortak kapili dikkat-MIL (tanh*sigmoid kapili dikkat) ->
+   Linear(3*1408,512) -> GELU -> Dropout 0,3 -> Linear(4).
+ - Kayip: etiket yumusatmali (0,05) capraz entropi, ornek agirligiyla.
+   v16+: tarafi bilinmeyen BI-RADS 2 olgusunun iki memesi ayni batch'te
+   tek birim; kayip = -log[(p1L+p2L)(p1R+p2R) - p1L*p1R] ("iki memeden en az
+   biri 2"). Ornekleme birim duzeyinde sinif dengeli.
+
+5. EGITIM TARIFI
+---------------------------------------------------------------------
+AdamW (kodlayici LR 1e-4, bas 1e-3, weight decay 0,01), OneCycle (ilk
+%10 isinma), fp16, batch 8, BN istatistikleri donuk, 10-12 epoch.
+1280x640'ta gradient checkpointing (bs8 T4'e sigmiyordu). Artirma:
++-10 derece donme, olcek 0,9-1,1, kaydirma, gama, parlaklik/kontrast,
+ust-alt cevirme. Tahminde ust-alt cevirme TTA'si (dogrulamada ise
+yaradigina gore). Egitim Kaggle T4 GPU: 1024x512 ~4-5 saat,
+1280x640 ~8 saat.
+
+6. SURUM SURUM GELISIM (dengeli Sinkhorn Macro F1, ayni 1107 meme)
+---------------------------------------------------------------------
+v3   ImageNet B2, 1024x512, 10 epoch ............................ 0,685
+v4   16 epoch (kazandirmadi) ..................................... 0,671
+v5   LUMINA duzeltmesi + DataParallel (RAM'den oldu)
+v6   + Mammo-CLIP baslangici, BN donuk, ayri LR .................. 0,699
+v7   + agirlik EMA ............................................... 0,684
+v8   1280x640 .................................................... 0,687
+     v6+v7+v8 ensemble ........................................... 0,713
+v9   + yogunluk yardimci basi + EMD (kazandirmadi) ............... 0,672
+v10  v6 tarifi, farkli tohum (tohum gurultusu ~+-0,01) ........... 0,681
+v11  + test pseudo-label (ensemble ogretmen) ..................... 0,689
+v12  + 2. tur pseudo-label ....................................... 0,709
+v13  INbreast'siz, PL'siz ........................................ 0,678
+v14  + tek ogretmenden PL (kazandirmadi) ......................... 0,676
+v15  + kapili dikkat-MIL havuzlama (kazandirmadi) ................ 0,676
+v16  + olgu duzeyi MIL kaybi ..................................... 0,684
+v17  v15 tarifi, 1280x640 ......................................  0,697
+v18  v16 tarifi, farkli tohum .................................... 0,687
+v19  v16 tarifi, 1280x640 ....................................... 0,694
+v20  belirsiz BI-RADS 2 ve iki tarafli 4/5'i egitimden cikar: DUSTU
+     (yalniz guvenilir etiketli memelerde: v16 0,748, v20 0,725)
+Temiz ensemble: v15+v16 0,694 | v17+v18 0,705 | 4 model 0,7065.
+
+ISE YARAYANLAR: Mammo-CLIP baslangici; pseudo-label (yalniz cok modelli
+guclu ogretmenle); yuksek cozunurluk (temiz tarifte +0,01-0,02);
+olgu duzeyi MIL; ensemble.
+YARAMAYANLAR: EMA; yogunluk basi + EMD; 16 epoch; dikkat-MIL tek basina;
+zayif tek ogretmenden PL; belirsiz etiketleri atmak (sinif 2 sinyalinin
+cogu kayboluyor); donuk ozellik + lojistik regresyon (probe: ~0,51-0,54,
+ImageNet/Mammo-CLIP B2/B5 farksiz).
+
+7. SON ISLEM, ENSEMBLE, CIKARIM
+---------------------------------------------------------------------
+ - Test siniflari dengeli (200'er) oldugu icin olasiliklar SINKHORN ile
+   sinif toplamlari esit olacak sekilde olceklenir (infer.py'de >=100
+   ornekte otomatik). Holdout'a uydurulmus sinif carpanlari asiri uyum
+   yaptigi icin KULLANILMAZ.
+ - Modeller olasilik ortalamasiyla birlestirilir (src/ensemble.py:
+   tum kombinasyonlari dengeli alt orneklerde olcer).
+ - Cikarim FP32 ONNX ile CPU'da (infer.py, ~1 sn/ornek/model).
+   INT8 KULLANILMAZ (olasiliklari 0,2'ye kadar kaydiriyor).
+   ONNX, torch cikisiyla ~2e-6 farkla eslesiyor.
+ - Calistirma: python infer.py --images <klasor> --out submission.csv
+   (klasor yapisi: <klasor>/<sample_id>/CC.png ve MLO.png)
+
+8. ARASTIRMALAR (reports/ ve research_notes/ klasorleri)
+---------------------------------------------------------------------
+ - BIRADS ek veri ve pseudo label: ek veri secenekleri (KAU-BCMD,
+   CDD-CESM, RDBMC, BMCD, EMBED) -> hicbiri buyuk kazanc vaat etmiyor.
+ - BIRADS makale ve mimari incelemesi: TEKNOFEST 2024 ayni gorev; oneriler
+   (secici havuzlama, kadran gudumlu zayif denetim, FixRes, agirlik
+   corbasi, olgu duzeyi MIL).
+ - BIRADS skor artirma mimarileri.
+ - Meme duzeyinde BI-RADS 2 veri setleri (7 Kasim): guvenilir meme
+   duzeyinde BI-RADS 2 icin tek gercekci kaynak VinDr-Mammo (PhysioNet,
+   kayit + veri kullanim sozlesmesi). MG_YARISMA test etiketleri gruplu
+   (1-2 ve 4-5), ince sinif yok. EMBED lisansi model agirligi
+   paylasimini yasakliyor. OPTIMAM/CSAW'da BI-RADS yok.
+ - Okuyucular arasi uyum dusuk (kappa 0,28-0,37): 1<->2 ve 4<->5
+   hatalarinin bir kismi etiket gurultusu; gercekci tavan ~0,73-0,75.
+
+9. HATA YAPISI
+---------------------------------------------------------------------
+Hata cogunlukla BI-RADS 2'nin 1 olarak tahmini (2->1) ve 4<->5.
+v17+v18 dogrulama tablosu (satir gercek, sutun tahmin):
+        1    2    4    5
+  1   184   38   25    5
+  2   172  248   68    6
+  4     1    6  124   35
+  5     1    2   35  157
+BI-RADS 2 memelerinin %95'i tarafi bilinmeyen (iki memeli) olgulardan;
+"2->1" hatalarinin onemli kismi buyuk ihtimalle etiketin kendisinden
+(memelerden biri aslinda normal).
+
+10. HESAPLAR VE ALTYAPI
+---------------------------------------------------------------------
+ - tunaispir: ana hesap, yarisma kurallari kabul edilmis; test
+   goruntusu gereken isler (pseudo-label) yalniz burada kosar.
+ - veyselispir (arkadas): v9-v14 burada egitildi; 5 Kasim ~17:00'de
+   erisim kayboldu, v9-v14 agirliklari kayip (olasiliklar/loglar
+   runs/ altinda saklandi).
+ - conisinsvemia: NO_COMP modu (v15-v19); haftalik 30 saat GPU kotasi
+   doldu.
+ - Kaggle haftalik GPU kotasi (20-30 saat) ana darbogaz.
+ - Kaggle CLI 2.x: KAGGLE_API_TOKEN gerekir; kernel'ler Kaggle Secret'a
+   buradan gonderilince erisemez (secret yalniz arayuzden baslatilan
+   commit calistirmalarinda okunur).
+
+11. VINDR-MAMMO INDIRME CALISMASI (devam ediyor)
+---------------------------------------------------------------------
+Amac: meme duzeyinde guvenilir ~2337 BI-RADS 2 meme (+4/5, +1500
+BI-RADS 1). PhysioNet sozlesmesi (3 Kasim imzali): erisim baskasiyla
+paylasilmaz (madde 3), yalniz bilimsel arastirma amaci (madde 6).
+ - Kaggle kernel'i (kaggle_notebooks/vindr_png*): Python istekleri
+   403 aldi; wget ile calisti ama etkilesimli oturum 12 saatte dolup
+   dosyalar kayboldu; secret hatalari nedeniyle 3 parcali ve devam
+   kernel'leri (a-f) zorlandi. b ve c kismen kaydedildi (911 + 958 PNG).
+ - Yerel script: tools/vindr_yerel.py (kullanicinin bilgisayarinda,
+   wget.exe ile; yarida kalirsa devam eder; --yukle ile Kaggle'a
+   private dataset olarak yuklenir).
+ - Indirme bitince VinDr, v16 tarifine (olgu duzeyi MIL) eklenerek
+   egitilecek. Dataset PRIVATE kalmali.
+
+12. SIRADAKI ADIMLAR
+---------------------------------------------------------------------
+ 1. VinDr indirmesini bitirip private dataset olarak yuklemek, v16
+    tarifine eklemek.
+ 2. Temiz ensemble'dan pseudo-label ile yeniden egitim (yalniz
+    tunaispir hesabinda; test goruntusu gerekir).
+ 3. 1536x768'de kisa ince ayar ve 1280x640'ta ek ensemble uyeleri.
+ 4. Son modele karar verip yarisma gonderimi (kullanici onayiyla).
+ 5. Guvenlik: sohbette gorunen PhysioNet parolasi ve Kaggle token'i
+    degistirilmeli / iptal edilmeli.
+
+13. NEREDE NE VAR (depo: RRtuna/syz, dal claude/focused-mccarthy-6j5901)
+---------------------------------------------------------------------
+ CLAUDE.md                  guncel devir notu
+ baslangic.md               tam baglam ve kurallar
+ src/                       preprocess.py, export_onnx.py, ensemble.py,
+                            balance_eval.py, make_pseudo.py
+ infer.py                   CPU cikarim
+ kaggle_notebooks/          train_v3 ... train_v20, cache_*, vindr_png*
+ runs/                      v6-v20 sonuc, olasilik, log dosyalari
+ submissions/               ensemble tablolari ve adaylar
+ reports/                   arastirma raporlari ve bu ozet
+ tools/vindr_yerel.py       VinDr yerel indirme
+ paket/ (git disi)          model zip'leri
+=====================================================================
